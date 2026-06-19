@@ -37,10 +37,10 @@ class Subject(models.Model):
 class Teacher(models.Model):
     
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='teacher_profile')
-    
+    photo = models.ImageField(upload_to='teacher_photos/', blank=True, null=True)
     salary = models.DecimalField(max_digits=10, decimal_places=2)
-    
     hire_date = models.DateField()
+    cv = models.FileField(upload_to='teacher_cvs/', blank=True, null=True)
     
     def __str__(self):
         return self.user.get_full_name()
