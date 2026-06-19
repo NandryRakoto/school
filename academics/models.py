@@ -1,0 +1,54 @@
+from django.db import models
+from account.models import User
+
+class AcademicYear(models.Model):
+    name = models.CharField(max_length=100)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    is_active = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return self.name
+    
+class SchoolClass(models.Model):
+    name = models.CharField(
+        max_length=50,
+    )
+    level = models.CharField(
+            max_length=20,
+    )
+    academin_year = models.ForeignKey(
+        AcademicYear, 
+        on_delete=models.CASCADE,
+        related_name='classes'
+    )
+        
+    def __str__(self):
+        return f"{self.name} - {self.level}"
+
+class Subject(models.Model):
+    name = models.CharField(max_length=100)
+    code = models.CharField(max_length=20, unique=True)
+    coefficient = models.PositiveIntegerField(default=1)
+    
+    def __str__(self):
+        return self.name
+    
+class Teacher(models.Model):
+    
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='teacher_profile')
+    
+    salary = models.DecimalField(max_digits=10, decimal_places=2)
+    
+    hire_date = models.DateField()
+    
+    def __str__(self):
+        return self.user.get_full_name()
+
+class TeacherSubject(models.Model):
+    teacher = models.ForeignKey(Teacher, on_delete=models.CASCADE, related_name='subjects')
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='teachers')
+    school_class = models.ForeignKey(SchoolClass, on_delete=models.CASCADE, related_name='teacher_subjects')
+    
+    def __str__(self):
+        return f"{self.teacher.user.get_full_name()} - {self.subject.name} - {self.school_class.name}"
