@@ -21,7 +21,14 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('academics.urls'))
+    path('', include('academics.urls')),
+    path('accounts/' , include('account.urls')),
+    path('dashboard/', include('dashboard.urls')),
+    path('audit/',include('audit.urls')),
+    path('finance/',include('finance.urls')),
+    path('grade/',include('grade.urls')),
+    path('messaging/',include('messaging.urls')),
+    path('students/',include('students.urls'))
 ]
 
 if settings.DEBUG:

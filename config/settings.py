@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'academics',
     'students',
     'attendance',
+    'dashboard',
     'grade',
     'finance',
     'messaging',

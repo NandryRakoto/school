@@ -28,6 +28,10 @@ class User(AbstractUser):
         null=True
     )
     
+    force_password_change = models.BooleanField(
+        default=True
+    )
+    
     created_at = models.DateTimeField(auto_now_add=True)
     
     updated_at = models.DateTimeField(auto_now=True)
