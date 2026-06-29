@@ -1,0 +1,61 @@
+<h1>Inscriptions (année active)</h1>
+
+<a href="{% url 'enrollment_bulk_create' %}">
+    + Inscrire une classe
+</a>
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>Élève</th>
+            <th>Classe</th>
+            <th>Statut</th>
+            <th>Année</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for e in enrollments %}
+
+        <tr>
+
+            <td>
+                {{ e.student.last_name }} {{ e.student.first_name }}
+            </td>
+
+            <td>
+                {{ e.school_class }}
+            </td>
+
+            <td>
+                {{ e.status }}
+            </td>
+
+            <td>
+                {{ e.academic_year }}
+            </td>
+
+            <td>
+
+                <a href="{% url 'enrollment_update' e.id %}">
+                    Modifier
+                </a>
+
+                |
+
+                <a href="{% url 'enrollment_delete' e.id %}">
+                    Supprimer
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>

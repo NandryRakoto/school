@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Connectez-Vous</h1>
+    <p>Veuillez vous connecter avec ton compte que ce soit vouz êtes profs ou parents</p>
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <div>
+            <label for="">Nom d'utilisateur</label>
+            <input type="text" name="username" >
+        </div>
+        <div>
+            <label for="">Mot de passe</label>
+            <input type="password" name="password" >
+        </div>
+
+        <button type="submit">Se connecter</button>
+    </form>
+</body>
+</html>

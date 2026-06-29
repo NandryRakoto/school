@@ -1,0 +1,57 @@
+<h2>Affectations</h2>
+
+<a href="{% url 'assignment_create' %}">
+    Nouvelle affectation
+</a>
+
+<table style="
+             width: 50%;
+             text-align: center;   "
+        border , cellspadding="0">
+
+    <thead>
+        <tr>
+            <th>Enseignant</th>
+            <th>Matière</th>
+            <th>Classe</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for assignment in assignments %}
+
+        <tr>
+
+            <td>
+                {{ assignment.teacher }}
+            </td>
+
+            <td>
+                {{ assignment.subject }}
+            </td>
+
+            <td>
+                {{ assignment.school_class }}
+            </td>
+
+            <td>
+
+                <a href="{% url 'assignment_update' assignment.pk %}">
+                    Modifier
+                </a>
+
+                <a href="{% url 'assignment_delete' assignment.pk %}">
+                    Supprimer
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>

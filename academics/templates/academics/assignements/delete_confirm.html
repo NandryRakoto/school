@@ -1,0 +1,15 @@
+<h2>Suppression</h2>
+
+<p>
+    Voulez-vous vraiment supprimer cette affectation ?
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Confirmer
+    </button>
+
+</form>

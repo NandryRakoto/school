@@ -1,0 +1,36 @@
+<h1>Listes des enseignants</h1>
+<table
+        style="
+            width: 50%;
+            text-align: center;
+        "
+        cellspacing="0"
+        border
+        >
+        <thead>
+            <th>Nom d'utilisateur</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>email</th>
+            <th>Action</th>
+        </thead>
+        {% for t in teachers %}
+            <td>{{ t.user.username }}</td>
+            <td>{{ t.user.last_name }}</td>
+            <td>{{ t.user.first_name }}</td>
+            <td>{{ t.user.email }}</td>
+            <td>
+                <a href="{% url 'teacher_update' t.pk %}">
+                    <button>Modifier</button>
+                </a>
+                <a href="{% url 'teacher_delete' t.pk %}">
+                    <button>Supprimer</button>
+                </a>
+            </td>
+        {% empty %}
+            <td colspan="6">Pas des enseigants pour le moments</td>
+        {% endfor %}
+</table>
+<a href="{% url 'teacher_create' %}">
+    <button>Ajouter un nouveua enseignant</button>
+</a>

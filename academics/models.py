@@ -7,6 +7,17 @@ class AcademicYear(models.Model):
     end_date = models.DateField()
     is_active = models.BooleanField(default=False)
     
+    def save(self , *args , **kwargs):
+        if self.is_active:
+            AcademicYear.objects.filter(
+                is_active=True
+            ).exclude(
+                pk=self.pk
+            ).update(
+                is_active=False
+            )
+        super().save(*args , **kwargs)
+    
     def __str__(self):
         return self.name
     
@@ -45,10 +56,37 @@ class Teacher(models.Model):
     def __str__(self):
         return self.user.get_full_name()
 
-class TeacherSubject(models.Model):
-    teacher = models.ForeignKey(Teacher, on_delete=models.CASCADE, related_name='subjects')
-    subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='teachers')
-    school_class = models.ForeignKey(SchoolClass, on_delete=models.CASCADE, related_name='teacher_subjects')
-    
-    def __str__(self):
-        return f"{self.teacher.user.get_full_name()} - {self.subject.name} - {self.school_class.name}"
+class TeachingAssignment(models.Model):
+
+    teacher = models.ForeignKey(
+        Teacher,
+        on_delete=models.CASCADE
+    )
+
+    subject = models.ForeignKey(
+        Subject,
+        on_delete=models.CASCADE
+    )
+
+    school_class = models.ForeignKey(
+        SchoolClass,
+        on_delete=models.CASCADE
+    )
+
+    academic_year = models.ForeignKey(
+        AcademicYear,
+        on_delete=models.CASCADE
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "teacher",
+                    "subject",
+                    "school_class",
+                    "academic_year",
+                ],
+                name="unique_teacher_assignment"
+            )
+        ]

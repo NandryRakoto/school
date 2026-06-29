@@ -1,0 +1,38 @@
+<h1>Inscription par classe</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Classe</label>
+    <select name="school_class">
+
+        {% for c in classes %}
+            <option value="{{ c.id }}">
+                {{ c.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <hr>
+
+    <h3>Élèves</h3>
+
+    {% for s in students %}
+
+        <label>
+            <input type="checkbox" name="students" value="{{ s.id }}">
+            {{ s.last_name }} {{ s.first_name }}
+        </label>
+
+        <br>
+
+    {% endfor %}
+
+    <br>
+
+    <button type="submit">
+        Inscrire sélection
+    </button>
+
+</form>

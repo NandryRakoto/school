@@ -1,0 +1,42 @@
+<style>
+  .stat_info{
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid;
+  }
+</style>
+<h1>Dashboard Admin</h1>
+<a href="{% url 'logout' %}">
+  <button>Se deconnecter</button>
+</a>
+<h1>Année scolaire {{ annee_actif.name }}</h1>
+<h2>Bienvenue {{ request.user.get_full_name }}</h2>
+<div class="stat" style="display: flex; gap: 30px;flex-wrap: wrap;">
+  <div class="stat_info"><span>Nombres eleves actifs:</span> <h1>{{ nombre_eleve_actif }}</h1></div>
+  <div class="stat_info">Nombres eleves pré-inscrit: <h1>{{ nombre_eleve_pre }}</h1></div>
+  <div class="stat_info">Nombres eleves Diplomés: <h1>{{ nombre_eleve_diplome }}</h1></div>
+  <div class="stat_info">Nombres des enseignants : <h1>{{ nombre_enseignant }}</h1></div>
+  <div class="stat_info">Nombres des classes existants : <h1>{{ nombre_classe }}</h1></div>
+</div>
+<ul>
+  <li>
+    <a href="{% url 'year_list' %}">Voir tous les années scolaires</a>
+  </li>
+  <li>
+    <a href="{% url 'school_list' %}">Voir tous les classes</a>
+  </li>
+  <li>
+    <a href="{% url 'teacher_list' %}">Voir les listes des enseignants</a>
+  </li>
+  <li>
+    <a href="{% url 'assignment_list' %}">Voir les listes asignements enseignants</a>
+  </li>
+  <li>
+    <a href="{% url 'student_list' %}">Voir les listes des eleves</a>
+  </li>
+  <li>
+    <a href="{% url 'enrollment_list' %}">Voir les enrollements</a>
+  </li>
+</ul>

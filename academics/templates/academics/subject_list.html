@@ -1,0 +1,35 @@
+<h1>Les matieres existants</h1>
+<table style="
+    width: 50%;
+    text-align: center;
+    "
+    cellspacing="0"
+    border>
+
+    <thead>
+        <th>Nom</th>
+        <th>Code</th>
+        <th>Coefficient</th>
+        <th>Action</th>
+    </thead>
+
+    {% for sub in subjects %}
+        <tr>
+            <td>{{ sub.name }}</td>
+            <td>{{ sub.code }}</td>
+            <td>{{ sub.coefficient }}</td>
+            <td>
+                <a href="{% url 'Subject_update' sub.pk %}">Modifier</a>
+                <a href="{% url 'Subject_delete' sub.pk %}">Effacer</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="4">Pas de matieres pour le moments</td>
+        </tr>
+    {% endfor %}
+
+</table>
+<a href="{% url 'Subject_create' %}">
+    <button>Ajouter nouvelle matieres</button>
+</a>

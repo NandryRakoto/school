@@ -1,0 +1,38 @@
+<h1>Les listes des années scolaires</h1>
+<table style="
+            width: 100%;
+            text-align: center;
+                " 
+                border , cellspacing="0">
+    <thead>
+        <th>Nom</th>
+        <th>Date de debut</th>
+        <th>Date de la fin</th>
+        <th>Status</th>
+        <th>action</th>
+    </thead>
+    {% for year in years %}
+        <tr>
+            <td>{{ year.name }}</td>
+            <td>{{ year.start_date }}</td>
+            <td>{{ year.end_date }}</td>
+            {% if year.is_active %}
+            <td>actif</td>
+            {% else %}
+            <td>non actif</td>
+            {% endif %}
+            <td>
+                <a href="{% url 'year_update' year.pk %}">Modifier</a>
+                <a href="{% url 'year_delete' year.pk %}">Effacer</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="4">Pas d'année scolaire</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'year_create' %}">
+    <button>Ajouter une autre années scolaire</button>
+</a>

@@ -1,0 +1,18 @@
+<h1>Supprimer élève</h1>
+
+<p>Tu es sûr de vouloir supprimer cet élève ?</p>
+
+<p>
+    {{ object.last_name }} {{ object.first_name }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">
+        Oui supprimer
+    </button>
+</form>
+
+<a href="{% url 'student_list' %}">
+    Annuler
+</a>

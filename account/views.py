@@ -1,5 +1,5 @@
 from django.shortcuts import render ,redirect
-from django.contrib.auth import login , authenticate
+from django.contrib.auth import login , authenticate , logout
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 
@@ -46,6 +46,10 @@ def login_views(request):
             "message" : message
         }
     )
+@login_required
+def logout_view(request):
+    logout(request)
+    return redirect('login')
 
 @login_required
 def redirect_by_role(request):

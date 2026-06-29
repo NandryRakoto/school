@@ -1,0 +1,24 @@
+<h1>Listes de classes</h1>
+
+<table style="width: 40%; text-align: center" cellspacing="0" border>
+  <thead>
+    <th>Nom</th>
+    <th>Action</th>
+    {% for school in schoolClass %}
+    <tr>
+      <td>{{ school.name }}</td>
+      <td>
+        <a href="{% url 'school_update' school.pk %}">Modifier</a>
+        <a href="{% url 'school_delete' school.pk %}">Effacer</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="2">Pas de School pour le moment</td>
+    </tr>
+    {% endfor %}
+  </thead>
+</table>
+<a href="{% url 'school_create' %}">
+  <button>Ajouter un nouvelle classe</button>
+</a>

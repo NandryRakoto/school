@@ -1,0 +1,52 @@
+<h1>Liste des élèves</h1>
+
+<a href="{% url 'student_create' %}">
+    + Ajouter un élève
+</a>
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Classe</th>
+            <th>Parent</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for s in students %}
+
+        <tr>
+
+            <td>{{ s.last_name }}</td>
+            <td>{{ s.first_name }}</td>
+            <td>{{ s.school_class }}</td>
+            <td>{{ s.parent.user.get_full_name }}</td>
+            <td>{{ s.status }}</td>
+
+            <td>
+
+                <a href="{% url 'student_update' s.id %}">
+                    Modifier
+                </a>
+
+                |
+
+                <a href="{% url 'student_delete' s.id %}">
+                    Supprimer
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>

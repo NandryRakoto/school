@@ -1,7 +1,8 @@
 from django.urls import path
 from .views import(
     login_views,
-    redirect_by_role
+    redirect_by_role,
+    logout_view
 )
 
 urlpatterns = [
@@ -9,6 +10,11 @@ urlpatterns = [
         "login/",
         login_views,
         name="login"
+    ),
+    path(
+        "logout/",
+        logout_view,
+        name="logout"
     ),
     path(
         "redirect/",
